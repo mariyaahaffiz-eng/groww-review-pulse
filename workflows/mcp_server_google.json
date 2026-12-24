@@ -1,0 +1,96 @@
+{
+ "id": "growwMcpServer01",
+ "name": "Groww Pulse MCP Server (Docs + Gmail)",
+ "nodes": [
+  {
+   "id": "mcp-server",
+   "name": "MCP Server",
+   "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+   "typeVersion": 2,
+   "position": [
+    300,
+    0
+   ],
+   "parameters": {
+    "path": "groww-pulse",
+    "authentication": "none"
+   },
+   "webhookId": "groww-pulse"
+  },
+  {
+   "id": "append_to_notes",
+   "name": "append_to_notes",
+   "type": "n8n-nodes-base.googleDocsTool",
+   "typeVersion": 2,
+   "position": [
+    180,
+    220
+   ],
+   "parameters": {
+    "descriptionType": "manual",
+    "toolDescription": "Append an entry to the notes document",
+    "operation": "update",
+    "documentURL": "PASTE_YOUR_GOOGLE_DOC_URL",
+    "actionsUi": {
+     "actionFields": [
+      {
+       "object": "text",
+       "action": "insert",
+       "text": "={{ $fromAI('text', 'Entry to append', 'string') }}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "create_email_draft",
+   "name": "create_email_draft",
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.1,
+   "position": [
+    460,
+    220
+   ],
+   "parameters": {
+    "descriptionType": "manual",
+    "toolDescription": "Create a Gmail draft. Never sends.",
+    "resource": "draft",
+    "operation": "create",
+    "subject": "={{ $fromAI('subject', 'Subject', 'string') }}",
+    "emailType": "text",
+    "message": "={{ $fromAI('body', 'Body', 'string') }}",
+    "options": {
+     "sendTo": "={{ $fromAI('to', 'Recipient', 'string') }}"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "append_to_notes": {
+   "ai_tool": [
+    [
+     {
+      "node": "MCP Server",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "create_email_draft": {
+   "ai_tool": [
+    [
+     {
+      "node": "MCP Server",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ }
+}

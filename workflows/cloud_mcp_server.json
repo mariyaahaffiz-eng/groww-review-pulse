@@ -1,0 +1,94 @@
+{
+ "name": "Groww Pulse MCP Server",
+ "nodes": [
+  {
+   "id": "6818e8eb-980c-46b4-bba7-109e90c2d96a",
+   "name": "append_to_notes",
+   "type": "n8n-nodes-base.googleDocsTool",
+   "typeVersion": 2,
+   "position": [
+    16,
+    336
+   ],
+   "parameters": {
+    "descriptionType": "manual",
+    "toolDescription": "Append an entry to the notes document",
+    "resource": "document",
+    "operation": "update",
+    "documentURL": "YOUR_GOOGLE_DOC_URL",
+    "actionsUi": {
+     "actionFields": [
+      {
+       "object": "text",
+       "action": "insert",
+       "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('text', 'Entry to append') }}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "4af8a601-6a5a-464f-9e98-d0a7d7224fe6",
+   "name": "create_email_draft",
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 2.3,
+   "position": [
+    144,
+    336
+   ],
+   "parameters": {
+    "descriptionType": "manual",
+    "toolDescription": "Create a Gmail draft. Never sends.",
+    "resource": "draft",
+    "operation": "create",
+    "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('subject', 'Email subject') }}",
+    "emailType": "text",
+    "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('body', 'Email body') }}",
+    "options": {
+     "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('to', 'Recipient address') }}"
+    }
+   }
+  },
+  {
+   "id": "1fc731a5-fa88-4bbd-966b-2fb96cb30c5f",
+   "name": "MCP Server",
+   "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+   "typeVersion": 2.1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "authentication": "headerAuth",
+    "path": "groww-pulse"
+   }
+  }
+ ],
+ "connections": {
+  "append_to_notes": {
+   "ai_tool": [
+    [
+     {
+      "node": "MCP Server",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "create_email_draft": {
+   "ai_tool": [
+    [
+     {
+      "node": "MCP Server",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ }
+}
