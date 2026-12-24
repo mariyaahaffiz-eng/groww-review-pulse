@@ -176,8 +176,8 @@
      ]
     },
     "options": {
-     "formTitle": "Review before anything is saved",
-     "formDescription": "Approve appends to the notes doc and creates an email draft. Nothing is sent.",
+     "formTitle": "Review before anything is saved or sent",
+     "formDescription": "Approve appends to the notes doc and SENDS the email below. Reject does nothing.",
      "buttonLabel": "Submit decision"
     }
    }
@@ -224,7 +224,7 @@
    "parameters": {
     "operation": "completion",
     "completionTitle": "Saved",
-    "completionMessage": "The note was appended and the email draft created. Nothing was sent."
+    "completionMessage": "The note was appended and the email was sent."
    }
   },
   {
@@ -266,7 +266,7 @@
   },
   {
    "id": "52d48a27-6dbf-472b-8200-d8d3156790a3",
-   "name": "Create Email Draft (MCP)",
+   "name": "Send Email (MCP)",
    "type": "@n8n/n8n-nodes-langchain.mcpClient",
    "typeVersion": 1.1,
    "position": [
@@ -282,7 +282,7 @@
     "tool": {
      "__rl": true,
      "mode": "id",
-     "value": "create_email_draft"
+     "value": "send_email"
     }
    }
   },
@@ -416,14 +416,14 @@
    "main": [
     [
      {
-      "node": "Create Email Draft (MCP)",
+      "node": "Send Email (MCP)",
       "type": "main",
       "index": 0
      }
     ]
    ]
   },
-  "Create Email Draft (MCP)": {
+  "Send Email (MCP)": {
    "main": [
     [
      {

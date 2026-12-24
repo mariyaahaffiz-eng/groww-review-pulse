@@ -22,6 +22,11 @@ word limit and attaches verified fee facts -> **APPROVAL GATE** -> MCP `append_t
 **Analyse Reviews**. It writes `outputs/notes.md` and `outputs/email_draft.eml`. `code/` and
 `scripts/build_workflows.py` generate this version only.
 
+## Email behaviour
+The **cloud version sends the email** when a person clicks Approve (MCP tool `send_email`). This departs from the
+brief's "create a draft, no auto-send"; the approval step is the only check before sending. The local version still
+saves a draft only. The sections below that mention drafts describe the local version and the first live run.
+
 ## Where MCP approval happens
 The **Approval Gate** form page shows the pulse and explainer. The **Approved?** node lets only `Approve` reach
 the two MCP Client nodes. `Reject` ends the run with nothing written. The email is only ever a draft.
